@@ -11,4 +11,4 @@ Sends me the current weather in Davao City every morning at 7 AM.
 Triggers · REST API calls · JSON data · Expressions · Gmail credentials · Publishing
 
 ## Files
-- `workflow.json`: import into n8n with ⋯ → Import JSON
+- `Daily Davao Weather Email.json`: import into n8n with ⋯ → Import JSON
