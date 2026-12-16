@@ -11,4 +11,4 @@ A public contact form that saves every submission to Google Sheets and sends the
 Form trigger · Google Sheets (append) · Field mapping · Referencing earlier nodes with `$('Node Name')` · Fixed vs Expression mode · Publishing versions
 
 ## Files
-- `workflow.json`: import into n8n with ⋯ → Import JSON
+- `Contact Form to Sheets.json`: import into n8n with ⋯ → Import JSON
