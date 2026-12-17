@@ -10,47 +10,7 @@
         0
       ],
       "id": "7179a2fc-7cd6-4b79-91c7-086f1a7289cc",
-      "name": "When clicking ‘Execute workflow’"
-    },
-    {
-      "parameters": {
-        "url": "https://api.open-meteo.com/v1/forecast?latitude=7.07&longitude=125.61&current_weather=true&timezone=Asia/Manila",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.5,
-      "position": [
-        224,
-        0
-      ],
-      "id": "5791bcbd-e6d3-4197-a7ea-48cdcabdd431",
-      "name": "HTTP Request"
-    },
-    {
-      "parameters": {
-        "sendTo": "your-email@example.com",
-        "subject": "Davao weather today",
-        "emailType": "text",
-        "message": "=Good day! Here's the current weather in Davao:\nTemperature: {{ $json.current_weather.temperature }}°C\nWind: {{ $json.current_weather.windspeed }} km/h\nAs of: {{ $json.current_weather.time }}",
-        "options": {
-          "appendAttribution": false
-        }
-      },
-      "type": "n8n-nodes-base.gmail",
-      "typeVersion": 2.2,
-      "position": [
-        448,
-        0
-      ],
-      "id": "7dd5e460-ca89-4cc0-b83c-87dfb2187f01",
-      "name": "Send a message",
-      "webhookId": "ea1ff7cc-e5d0-4b90-9a11-7861920ed762",
-      "credentials": {
-        "gmailOAuth2": {
-          "id": "vYnlceX0NVUm1Nmq",
-          "name": "Gmail account"
-        }
-      }
+      "name": "Manual test"
     },
     {
       "parameters": {
@@ -69,38 +29,78 @@
         160
       ],
       "id": "a8b5aeb5-cc57-4205-a942-a4903917c952",
-      "name": "Schedule Trigger"
+      "name": "Every day 7:00 AM"
+    },
+    {
+      "parameters": {
+        "url": "https://api.open-meteo.com/v1/forecast?latitude=7.07&longitude=125.61&current_weather=true&timezone=Asia/Manila",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "5791bcbd-e6d3-4197-a7ea-48cdcabdd431",
+      "name": "Get Davao weather"
+    },
+    {
+      "parameters": {
+        "sendTo": "your-email@example.com",
+        "subject": "Davao weather today",
+        "emailType": "text",
+        "message": "=Good day! Here's the current weather in Davao:\nTemperature: {{ $json.current_weather.temperature }}°C\nWind: {{ $json.current_weather.windspeed }} km/h\nAs of: {{ $json.current_weather.time }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "7dd5e460-ca89-4cc0-b83c-87dfb2187f01",
+      "name": "Email weather report",
+      "webhookId": "ea1ff7cc-e5d0-4b90-9a11-7861920ed762",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "vYnlceX0NVUm1Nmq",
+          "name": "Gmail account"
+        }
+      }
     }
   ],
   "pinData": {},
   "connections": {
-    "When clicking ‘Execute workflow’": {
+    "Manual test": {
       "main": [
         [
           {
-            "node": "HTTP Request",
+            "node": "Get Davao weather",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "HTTP Request": {
+    "Every day 7:00 AM": {
       "main": [
         [
           {
-            "node": "Send a message",
+            "node": "Get Davao weather",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Schedule Trigger": {
+    "Get Davao weather": {
       "main": [
         [
           {
-            "node": "HTTP Request",
+            "node": "Email weather report",
             "type": "main",
             "index": 0
           }
@@ -114,7 +114,7 @@
     "binaryMode": "separate",
     "availableInMCP": true
   },
-  "versionId": "0774d291-528a-4dd8-b1e0-8c97ea387822",
+  "versionId": "6b7ff574-7a95-43fe-8f2d-8a2122c372dc",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "964f369ab174431cec7a1320c4d609cad5945e91b9e730ca4a9ca9f5d59b9cb7"
