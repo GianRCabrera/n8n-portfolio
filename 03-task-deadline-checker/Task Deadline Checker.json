@@ -1,0 +1,323 @@
+{
+  "name": "Task Deadline Checker",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "80e823fe-ca40-49e0-8ded-21ce2d8f7111",
+      "name": "Manual test"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Eio588J-8T1OtRsBNGwuxseIJlsvYfxdYH2m7a8bik8",
+          "mode": "list",
+          "cachedResultName": "Tasks",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Eio588J-8T1OtRsBNGwuxseIJlsvYfxdYH2m7a8bik8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 669588633,
+          "mode": "list",
+          "cachedResultName": "Untitled",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Eio588J-8T1OtRsBNGwuxseIJlsvYfxdYH2m7a8bik8/edit#gid=669588633"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "d16eb689-3e98-46ed-915e-8f824d2057e9",
+      "name": "Read tasks",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YvnpqfWBowL2kUbP",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "tasks",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        896,
+        -128
+      ],
+      "id": "4bb6642a-1eb4-4f54-aa5b-8bedd828849e",
+      "name": "Combine overdue"
+    },
+    {
+      "parameters": {
+        "sendTo": "your-email@example.com",
+        "subject": "=⚠️ {{ $json.tasks.length }} overdue tasks",
+        "emailType": "text",
+        "message": "=You have overdue tasks: \n\n{{ $json.tasks.map(t => '• ' + t.Task + ' (was due ' + t['Due Date'] + ')').join('\\n') }}  \n\nClear these first!",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1120,
+        -128
+      ],
+      "id": "637ca74f-3f98-49df-a5da-1086056b3310",
+      "name": "Email overdue",
+      "webhookId": "6b303fa8-1e40-418a-b0c4-383032d5c37b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "vYnlceX0NVUm1Nmq",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "tasks",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        896,
+        96
+      ],
+      "id": "4ea268d3-d06b-4ec3-bec9-3c35185d45f9",
+      "name": "Combine upcoming"
+    },
+    {
+      "parameters": {
+        "sendTo": "your-email@example.com",
+        "subject": "=📅 {{ $json.tasks.length }} upcoming tasks",
+        "emailType": "text",
+        "message": "=Coming up:  \n\n{{ $json.tasks.map(t => '• ' + t.Task + ' (due ' + t['Due Date'] + ')').join('\\n') }}  \n\nPlan ahead!",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1120,
+        96
+      ],
+      "id": "d02ddb6a-8c39-4202-bf30-07a635c6045e",
+      "name": "Email upcoming",
+      "webhookId": "89a5068f-f524-4c46-93bf-699fbb90bb0d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "vYnlceX0NVUm1Nmq",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 7,
+              "triggerAtMinute": 30
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        176
+      ],
+      "id": "96cb1327-eadd-4ab2-96da-05fe6530a19a",
+      "name": "Every day 7:30 AM"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "04940456-f89d-47a2-8e4c-0c0fe19bc333",
+              "leftValue": "={{ $json.Status }}",
+              "rightValue": "Done",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        0
+      ],
+      "id": "7abb7075-dcae-4bc3-93b3-7f398f0b9b45",
+      "name": "Skip done tasks"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "3571d342-167a-48d9-95d2-20b243881371",
+              "leftValue": "={{ $json[\"Due Date\"] }}",
+              "rightValue": "={{ $today }}",
+              "operator": {
+                "type": "dateTime",
+                "operation": "before"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        672,
+        0
+      ],
+      "id": "299081ff-28af-4dd6-9188-4d414c68a9ca",
+      "name": "Overdue?"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual test": {
+      "main": [
+        [
+          {
+            "node": "Read tasks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read tasks": {
+      "main": [
+        [
+          {
+            "node": "Skip done tasks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine overdue": {
+      "main": [
+        [
+          {
+            "node": "Email overdue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine upcoming": {
+      "main": [
+        [
+          {
+            "node": "Email upcoming",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every day 7:30 AM": {
+      "main": [
+        [
+          {
+            "node": "Read tasks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip done tasks": {
+      "main": [
+        [
+          {
+            "node": "Overdue?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Overdue?": {
+      "main": [
+        [
+          {
+            "node": "Combine overdue",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Combine upcoming",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "2e0472fd-3fc5-43d9-bf51-8b69f4367b5f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "964f369ab174431cec7a1320c4d609cad5945e91b9e730ca4a9ca9f5d59b9cb7"
+  },
+  "nodeGroups": [],
+  "id": "2brZIVgZtv35dxRq",
+  "tags": []
+}
