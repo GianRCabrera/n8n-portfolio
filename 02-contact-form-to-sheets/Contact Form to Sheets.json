@@ -36,7 +36,7 @@
         0
       ],
       "id": "dd2f7a78-4da2-4c3c-870d-1738a572c516",
-      "name": "On form submission",
+      "name": "Contact form",
       "webhookId": "54e454b9-775e-489b-b031-b07292cf6933",
       "credentials": {
         "httpBasicAuth": {
@@ -125,7 +125,7 @@
         0
       ],
       "id": "549b61c1-b594-4151-adba-83ee53248a41",
-      "name": "Append row in sheet",
+      "name": "Save to sheet",
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "YvnpqfWBowL2kUbP",
@@ -135,10 +135,10 @@
     },
     {
       "parameters": {
-        "sendTo": "={{ $('On form submission').item.json.Email }}",
-        "subject": "=Thanks for reaching out, {{ $('On form submission').item.json.Name }}!",
+        "sendTo": "={{ $('Contact form').item.json.Email }}",
+        "subject": "=Thanks for reaching out, {{ $('Contact form').item.json.Name }}!",
         "emailType": "text",
-        "message": "=Hi {{ $('On form submission').item.json.Name }}, \n\nThanks for your message! I received it and will get back to you soon.  Here's a copy of what you sent: \"{{ $('On form submission').item.json.Message }}\" \n\nBest, Gian\n",
+        "message": "=Hi {{ $('Contact form').item.json.Name }}, \n\nThanks for your message! I received it and will get back to you soon.  Here's a copy of what you sent: \"{{ $('Contact form').item.json.Message }}\" \n\nBest, Gian\n",
         "options": {
           "appendAttribution": false
         }
@@ -150,7 +150,7 @@
         0
       ],
       "id": "29c6e88f-b6ef-41de-b432-e1abeff5f495",
-      "name": "Send a message",
+      "name": "Email confirmation",
       "webhookId": "2103d7cf-b5ea-49cb-88cc-ab64f85aa3bb",
       "credentials": {
         "gmailOAuth2": {
@@ -162,22 +162,22 @@
   ],
   "pinData": {},
   "connections": {
-    "On form submission": {
+    "Contact form": {
       "main": [
         [
           {
-            "node": "Append row in sheet",
+            "node": "Save to sheet",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Append row in sheet": {
+    "Save to sheet": {
       "main": [
         [
           {
-            "node": "Send a message",
+            "node": "Email confirmation",
             "type": "main",
             "index": 0
           }
@@ -191,7 +191,7 @@
     "binaryMode": "separate",
     "availableInMCP": true
   },
-  "versionId": "acdbcfcc-5dbf-48cf-967c-4aa4c1524cd6",
+  "versionId": "0aaa380a-cdf8-48e6-91e2-a41b063804b8",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "964f369ab174431cec7a1320c4d609cad5945e91b9e730ca4a9ca9f5d59b9cb7"
