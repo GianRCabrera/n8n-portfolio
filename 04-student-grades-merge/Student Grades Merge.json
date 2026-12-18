@@ -1,0 +1,152 @@
+{
+  "name": "Student Grades Merge",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "ceea9117-0689-46a6-a7f4-41b4a6743c81",
+      "name": "Manual test"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1IsHY8wLJKQGOPyOO7Glt-6KvQvNFV5wJIMgncklWT94",
+          "mode": "list",
+          "cachedResultName": "Students",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IsHY8wLJKQGOPyOO7Glt-6KvQvNFV5wJIMgncklWT94/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2002553926,
+          "mode": "list",
+          "cachedResultName": "Untitled",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IsHY8wLJKQGOPyOO7Glt-6KvQvNFV5wJIMgncklWT94/edit#gid=2002553926"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        192,
+        -80
+      ],
+      "id": "7256a444-7f8d-411e-b4d8-3d90719da059",
+      "name": "Read students",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YvnpqfWBowL2kUbP",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1NvPJMKSlM67boq_9uBHKjiYBzkVsaQwqEx8oMdCNBMA",
+          "mode": "list",
+          "cachedResultName": "Grades",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NvPJMKSlM67boq_9uBHKjiYBzkVsaQwqEx8oMdCNBMA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 281215522,
+          "mode": "list",
+          "cachedResultName": "Untitled",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NvPJMKSlM67boq_9uBHKjiYBzkVsaQwqEx8oMdCNBMA/edit#gid=281215522"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        176,
+        112
+      ],
+      "id": "d1b46b48-39e3-4069-852a-bc98f6d57b1f",
+      "name": "Read grades",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YvnpqfWBowL2kUbP",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "fieldsToMatchString": "Student ID",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        432,
+        0
+      ],
+      "id": "f6150ad8-c048-4e6e-882e-ddc6cba9d603",
+      "name": "Merge by Student ID"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual test": {
+      "main": [
+        [
+          {
+            "node": "Read grades",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Read students",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read grades": {
+      "main": [
+        [
+          {
+            "node": "Merge by Student ID",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Read students": {
+      "main": [
+        [
+          {
+            "node": "Merge by Student ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "eb6ada37-c10f-4337-b645-db50ed8ec939",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "964f369ab174431cec7a1320c4d609cad5945e91b9e730ca4a9ca9f5d59b9cb7"
+  },
+  "nodeGroups": [],
+  "id": "T8Y6XAxrYtLbDl01",
+  "tags": []
+}
