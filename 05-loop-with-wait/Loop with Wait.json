@@ -1,0 +1,139 @@
+{
+  "name": "Loop with Wait",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1jJZE-hvr3jVKCJzkeox3Ob4XpdiB1BRtO9NAU5RWVlQ",
+          "mode": "list",
+          "cachedResultName": "Loop Practice",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jJZE-hvr3jVKCJzkeox3Ob4XpdiB1BRtO9NAU5RWVlQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 913139105,
+          "mode": "list",
+          "cachedResultName": "Untitled",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jJZE-hvr3jVKCJzkeox3Ob4XpdiB1BRtO9NAU5RWVlQ/edit#gid=913139105"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "b6588855-0ef2-4ddb-b7d3-e5d14ad11ba1",
+      "name": "Read customers",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YvnpqfWBowL2kUbP",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "batchSize": 5,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        448,
+        0
+      ],
+      "id": "afccfc96-93d1-41e3-8773-1364e40c9b1c",
+      "name": "Batches of 5"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2f1611b1-ac67-4872-a260-383333a147c8",
+      "name": "Manual test"
+    },
+    {
+      "parameters": {
+        "amount": 1
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.3,
+      "position": [
+        672,
+        96
+      ],
+      "id": "1621026e-086c-4a1a-a1ca-776b69067ffc",
+      "name": "Wait 1 second",
+      "webhookId": "94d3a295-aab9-46d5-a6ec-94d7b10fd942"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Read customers": {
+      "main": [
+        [
+          {
+            "node": "Batches of 5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Batches of 5": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Wait 1 second",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual test": {
+      "main": [
+        [
+          {
+            "node": "Read customers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 1 second": {
+      "main": [
+        [
+          {
+            "node": "Batches of 5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "1600ff74-dc64-4170-b14f-129ef5abc91a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "964f369ab174431cec7a1320c4d609cad5945e91b9e730ca4a9ca9f5d59b9cb7"
+  },
+  "nodeGroups": [],
+  "id": "Lqq9GvFMLFJTA0rO",
+  "tags": []
+}
