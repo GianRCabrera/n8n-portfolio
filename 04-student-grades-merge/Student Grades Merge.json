@@ -92,6 +92,119 @@
       ],
       "id": "f6150ad8-c048-4e6e-882e-ddc6cba9d603",
       "name": "Merge by Student ID"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a2595c87-4f53-4215-b378-c40f1eddea63",
+              "name": "Student",
+              "value": "={{ $json.Name }}",
+              "type": "string"
+            },
+            {
+              "id": "1e73b1d7-1edb-4e51-848b-556c72770f42",
+              "name": "Section",
+              "value": "={{ $json.Section }}",
+              "type": "string"
+            },
+            {
+              "id": "c9006ed0-dff3-4f67-923c-c3634a7cd735",
+              "name": "Grade",
+              "value": "={{ $json.Grade.toFixed(2) }}",
+              "type": "string"
+            },
+            {
+              "id": "b65b48fd-bafb-453d-9cf9-ddbc7db2d470",
+              "name": "Remarks",
+              "value": "={{ $json.Grade <= 3 ? 'Passed' : 'Failed' }}",
+              "type": "string"
+            },
+            {
+              "id": "1c391049-3979-4590-996b-b5189f7d825a",
+              "name": "Honors",
+              "value": "={{ $json.Grade <= 1.5 ? 'Dean\\'s Lister' : '-' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        656,
+        0
+      ],
+      "id": "8b4625ac-2a24-4212-9ba4-aaf1d7b73821",
+      "name": "Clean report"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4ef59c0e-3142-4c74-b4d5-4fc0c7219a43",
+              "name": "Upper",
+              "value": "={{ $json.Student.toUpperCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "e59fff2a-f791-4a28-9a73-58acdc35a7c6",
+              "name": "FirstName",
+              "value": "={{ $json.Student.split(' ')[0] }}",
+              "type": "string"
+            },
+            {
+              "id": "1adc0838-7b67-4990-8f03-4ed1d5370cdf",
+              "name": "Initials",
+              "value": "={{ $json.Student.split(' ').map(w => w[0]).join('') }}",
+              "type": "string"
+            },
+            {
+              "id": "a763bac0-176a-4f8e-bc93-d895d0fc19b7",
+              "name": "Email",
+              "value": "={{ $json.Student.toLowerCase().replaceAll(' ', '.') }}@school.edu",
+              "type": "string"
+            },
+            {
+              "id": "023b5e80-5b42-44e1-ba3b-5cdb8e919cf1",
+              "name": "=ReportDate",
+              "value": "={{ $now.toFormat('MMMM d, yyyy') }}",
+              "type": "string"
+            },
+            {
+              "id": "daa77c20-4a19-4898-8ce7-80e7294ec8c6",
+              "name": "Message",
+              "value": "=Hi {{ $json.Student.split(' ')[0] }}, your grade is {{ $json.Grade }} ({{ $json.Remarks }}).",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        848,
+        0
+      ],
+      "id": "2378a2bf-e1a1-466a-9be2-b500a8c232c0",
+      "name": "Expression practice"
+    },
+    {
+      "parameters": {
+        "jsCode": "// All 4 students as plain objects\nconst students = $input.all().map(item => item.json);\n\n// Grades as numbers (Clean report made them text like \"2.00\")\nconst grades = students.map(s => parseFloat(s.Grade));\n\nconst average = grades.reduce((sum, g) => sum + g, 0) / grades.length;\n\n// In PH grading, LOWER is better\nconst top = students.reduce((a, b) => parseFloat(a.Grade) <= parseFloat(b.Grade) ? a : b);\nconst lowest = students.reduce((a, b) => parseFloat(a.Grade) >= parseFloat(b.Grade) ? a : b);\n\nconst passed = students.filter(s => s.Remarks === 'Passed').length;\n\n// A Code node must return a list of { json: {...} }\nreturn [{\n  json: {\n    totalStudents: students.length,\n    averageGrade: average.toFixed(2),\n    topStudent: `${top.Student} (${top.Grade})`,\n    lowestStudent: `${lowest.Student} (${lowest.Grade})`,\n    passed: passed,\n    failed: students.length - passed,\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        848,
+        224
+      ],
+      "id": "6bd372d6-b340-4f92-9d8b-1a79c9332c36",
+      "name": "Class summary"
     }
   ],
   "pinData": {},
@@ -133,6 +246,38 @@
           }
         ]
       ]
+    },
+    "Merge by Student ID": {
+      "main": [
+        [
+          {
+            "node": "Clean report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean report": {
+      "main": [
+        [
+          {
+            "node": "Class summary",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Expression practice",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Class summary": {
+      "main": [
+        []
+      ]
     }
   },
   "active": false,
@@ -141,7 +286,7 @@
     "binaryMode": "separate",
     "availableInMCP": true
   },
-  "versionId": "eb6ada37-c10f-4337-b645-db50ed8ec939",
+  "versionId": "0f5f5501-9dce-4a28-85a1-12590a70dac9",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "964f369ab174431cec7a1320c4d609cad5945e91b9e730ca4a9ca9f5d59b9cb7"
