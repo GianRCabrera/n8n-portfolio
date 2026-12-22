@@ -4,8 +4,10 @@ Two workflows that show how to handle failures instead of letting automations br
 
 ## 1. Error Handling Demo: catching an error inside a workflow
 
+```
 Manual test → Get weather ─┬→ Success: (continue normally)
                            └→ Error → Log error
+```
 
 - **Get weather** calls the Open-Meteo API. Its **On Error** setting is **Continue (using error output)**, which gives the node two outputs: Success and Error.
 - **Log error** (Edit Fields) records:
@@ -20,21 +22,10 @@ Manual test → Get weather ─┬→ Success: (continue normally)
 | `/v1/forecast` (correct) | **Success** branch gets the weather. Log error doesn't run |
 
 ## 2. Error Alert: a safety net for all workflows
-- **Get weather** calls the Open-Meteo API. Its **On Error** setting is **Continue (using error output)**, which gives the node two outputs: Success and Error.
-- **Log error** (Edit Fields) records:
-  - `failedNode`: `{{ $prevNode.name }}` (the node's real name, not hard-coded)
-  - `errorMessage`: `{{ $json.error.message }}`
-  - `failedAt`: `{{ $now.toFormat('yyyy-MM-dd HH:mm') }}`
 
-### Tests
-| URL | Result |
-|---|---|
-| `/v1/forcast` (deliberate typo) | 404 → **Error** branch → Log error records the failure |
-| `/v1/forecast` (correct) | **Success** branch gets the weather. Log error doesn't run |
-
-## 2. Error Alert: a safety net for all workflows
-
+```
 Error Trigger → Email me the error
+```
 
 - Set as the **Error Workflow** (Workflow Settings) for my published workflows:
   Daily Davao Weather Email, Contact Form to Sheets and Task Deadline Checker.
