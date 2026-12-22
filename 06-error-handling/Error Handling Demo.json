@@ -1,0 +1,105 @@
+{
+  "name": "Error Handling Demo",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "https://api.open-meteo.com/v1/forecast?latitude=7.07&longitude=125.61&current_weather=true",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "be898a5c-9c47-4d40-869a-44ab9778f67f",
+      "name": "Get weather",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6d6fcad5-ad8e-45a8-8460-743b9feb3839",
+              "name": "failedNode",
+              "value": "={{ $prevNode.name }}",
+              "type": "string"
+            },
+            {
+              "id": "762f5547-04c9-4ead-af48-c152ffe9fb8d",
+              "name": "errorMessage",
+              "value": "={{ $json.error.message }}",
+              "type": "string"
+            },
+            {
+              "id": "be255b45-8da3-413e-94bb-d6cee0ce364a",
+              "name": "failedAt",
+              "value": "={{ $now.toFormat('yyyy-MM-dd HH:mm') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        96
+      ],
+      "id": "ec439574-edfa-4bb1-8469-044171ef9bf0",
+      "name": "Log error"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8f4baf91-a167-4cdc-91e5-ae5be20d8196",
+      "name": "Manual test"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get weather": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Log error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual test": {
+      "main": [
+        [
+          {
+            "node": "Get weather",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "b2c4ee93-d214-4972-ab15-87f1a99c392d",
+  "meta": {
+    "instanceId": "964f369ab174431cec7a1320c4d609cad5945e91b9e730ca4a9ca9f5d59b9cb7"
+  },
+  "nodeGroups": [],
+  "id": "DVEwrVHYO7jFM8oQ",
+  "tags": []
+}

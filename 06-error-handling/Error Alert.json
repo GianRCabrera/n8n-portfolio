@@ -1,0 +1,70 @@
+{
+  "name": "Error Alert",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "0e19e6ae-ce72-4d4c-837e-4b72393b40af",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "your-email@example.com",
+        "subject": "=⚠️ n8n workflow failed: {{ $json.workflow.name }}",
+        "emailType": "text",
+        "message": "=Workflow: {{ $json.workflow.name }} \nFailed node: {{ $json.execution.lastNodeExecuted }} \nError: {{ $json.execution.error.message }} \nTime: {{ $now.toFormat('yyyy-MM-dd HH:mm') }} \nDetails: {{ $json.execution.url }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "117812dc-1a12-4725-bfca-1b73704ef354",
+      "name": "Email me the error",
+      "webhookId": "347e8fdb-46d3-446d-9d07-a8d2d66ee945",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "vYnlceX0NVUm1Nmq",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Email me the error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "66d659aa-5a00-485a-b6f3-f9b825c04c80",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "964f369ab174431cec7a1320c4d609cad5945e91b9e730ca4a9ca9f5d59b9cb7"
+  },
+  "nodeGroups": [],
+  "id": "yq6Jpp1erRL4ApzF",
+  "tags": []
+}
