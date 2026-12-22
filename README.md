@@ -9,6 +9,7 @@ n8n workflow automations I've built: API integrations, AI agents, and business p
 | 03 | [Task Deadline Checker](03-task-deadline-checker) | Filter, If branching, Aggregate, daily digests |
 | 04 | [Student Grades Merge](04-student-grades-merge) | Merge/join, data matching, finding mismatches |
 | 05 | [Loop with Wait](05-loop-with-wait) | Batching, rate-limit handling |
+| 06 | [Error Handling](06-error-handling) | Error output branch, Error Workflow alerts |
 
 ## Tools
 n8n Cloud · Google Sheets · Gmail · Open-Meteo API
