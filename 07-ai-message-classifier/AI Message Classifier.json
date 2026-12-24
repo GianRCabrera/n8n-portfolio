@@ -1,0 +1,165 @@
+{
+  "name": "AI Message Classifier",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "11a3b54e-5574-4044-a581-ffa0ed7e256b",
+      "name": "Manual test",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  { json: { Name: 'Ana', Message: 'Hi! How much do you charge to automate our weekly sales report?' } },\n  { json: { Name: 'Ben', Message: 'Your form sent me 3 confirmation emails. Please fix this.' } },\n  { json: { Name: 'Win Big', Message: 'CONGRATULATIONS!!! Click here to claim your FREE iPhone now' } },\n  { json: { Name: 'Carla', Message: 'Love your service! But I was charged twice last month, can I get a refund?' } },\n];"
+      },
+      "id": "6ed2aed0-c8cb-4c96-a60c-459da096f8b8",
+      "name": "Sample messages",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        176,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Classify this contact form message into exactly one category: Inquiry, Complaint, or Spam.\nReply with only the category word, nothing else.\n\nMessage: {{ $json.Message }}",
+        "batching": {
+          "batchSize": 1,
+          "delayBetweenBatches": 13000
+        }
+      },
+      "id": "95ee2f7f-aa18-458f-9be2-5b52ed5879a8",
+      "name": "Classify message",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        400,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 15000
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "f87e6173-52a8-4a6c-beb8-a38584e67215",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        336,
+        208
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "powDxEZm3obX2A20",
+          "name": "Gemini – learning"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "318740b4-7cd0-4fc7-abfb-8cc28997ead6",
+              "name": "Name",
+              "value": "={{ $('Sample messages').item.json.Name }}",
+              "type": "string"
+            },
+            {
+              "id": "b02e792f-510d-453c-9121-4a15e9319ec9",
+              "name": "Message",
+              "value": "={{ $('Sample messages').item.json.Message }}",
+              "type": "string"
+            },
+            {
+              "id": "54d150c3-218b-4115-9e34-484fb4dcb358",
+              "name": "Category",
+              "value": "={{ $json.text.trim() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1be14515-7472-4506-b629-d529e5e42a0a",
+      "name": "Clean result",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        752,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual test": {
+      "main": [
+        [
+          {
+            "node": "Sample messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample messages": {
+      "main": [
+        [
+          {
+            "node": "Classify message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify message": {
+      "main": [
+        [
+          {
+            "node": "Clean result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Classify message",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "a557b497-73a3-46f0-9a38-8233c736d90a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "964f369ab174431cec7a1320c4d609cad5945e91b9e730ca4a9ca9f5d59b9cb7"
+  },
+  "nodeGroups": [],
+  "id": "cLINS0IzxTeeEQAN",
+  "tags": []
+}
