@@ -11,6 +11,7 @@ n8n workflow automations I've built: API integrations, AI agents, and business p
 | 05 | [Loop with Wait](05-loop-with-wait) | Batching, rate-limit handling |
 | 06 | [Error Handling](06-error-handling) | Error output branch, Error Workflow alerts |
 | 07 | [AI Message Classifier](07-ai-message-classifier) | Basic LLM Chain, Gemini, AI classification |
+| 08 | [AI Contact Form Triage](08-ai-contact-triage) | AI classification + Switch routing, real form, Sheets log, alerts |
 
 ## Tools
 n8n Cloud · Google Sheets · Gmail · Open-Meteo API · Google Gemini
